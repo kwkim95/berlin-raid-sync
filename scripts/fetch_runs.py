@@ -25,7 +25,8 @@ def fetch(key: str) -> list:
     newest = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()  # 한국 날짜 기준 오늘
     url = f"{BASE}/api/v1/athlete/{ATHLETE}/activities?oldest={START}&newest={newest}&fields={FIELDS}"
     token = base64.b64encode(f"API_KEY:{key}".encode()).decode()
-    req = urllib.request.Request(url, headers={"Authorization": f"Basic {token}", "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"Authorization": f"Basic {token}", "Accept": "application/json",
+                                       "User-Agent": "berlin-raid-sync/1.0"})  # 기본 Python UA는 403으로 막힘)
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r)
