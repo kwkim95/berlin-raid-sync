@@ -46,6 +46,7 @@ def to_runs(acts: list) -> list:
         runs.append({
             "iid": str(a["id"]),
             "date": str(a.get("start_date_local", ""))[:10],
+            "at": str(a.get("start_date_local") or "") or None,
             "km": round(dist / 1000, 2),
             "sec": int(sec) if sec else None,
             "type": a.get("type"),
