@@ -2,7 +2,7 @@ name: intervals 러닝 가져오기
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # 3시간마다 (UTC 기준 17분)
+    - cron: "7,22,37,52 * * * *"   # 15분마다 요청 (GitHub이 바쁘면 일부 건너뜀, 공개 저장소라 무료)
   workflow_dispatch: {}      # Actions 탭에서 수동 실행
 
 permissions:
